@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Sign-Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <?php include('navbar.php') ?>
+
+    <div class="form-wrapper">
+
+        <form class="signup-form">
+            <h2>User Sign-Up</h2>
+
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" placeholder="Email" required>
+            </div>
+
+            <div class="custom-dropdown">
+                <div class="dropdown-header" onclick="toggleDropdown(this)">
+                    <span>Select Gender</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <ul class="dropdown-list">
+                    <li onclick="selectOption(this)">Male</li>
+                    <li onclick="selectOption(this)">Female</li>
+                    <li onclick="selectOption(this)">Other</li>
+                </ul>
+                <input type="hidden" name="gender" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-location-dot"></i>
+                <input type="text" placeholder="City" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+
+            <button type="submit" class="submit-btn">Sign Up</button>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+            Already have an account?
+            <a href="user-login.php" style="color: #27548A; text-decoration: none; font-weight: 500;">
+                Login
+            </a>
+        </p>
+        </form>
+
+
+    </div>
+
+    <?php include('footer.php') ?>
+
+    <script>
+        function toggleDropdown(header) {
+            const list = header.nextElementSibling;
+            const icon = header.querySelector("i");
+            list.style.display = list.style.display === "block" ? "none" : "block";
+            icon.style.transform = list.style.display === "block" ? "rotate(180deg)" : "rotate(0)";
+        }
+
+        function selectOption(li) {
+            const dropdown = li.closest(".custom-dropdown");
+            const header = dropdown.querySelector(".dropdown-header span");
+            const hiddenInput = dropdown.querySelector("input[type='hidden']");
+            header.textContent = li.textContent;
+            hiddenInput.value = li.textContent;
+            dropdown.querySelector(".dropdown-list").style.display = "none";
+            dropdown.querySelector("i").style.transform = "rotate(0)";
+        }
+
+        // Close dropdown if clicked outside
+        document.addEventListener('click', function(e) {
+            document.querySelectorAll('.custom-dropdown').forEach(dropdown => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.querySelector('.dropdown-list').style.display = 'none';
+                    dropdown.querySelector('i').style.transform = 'rotate(0)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
